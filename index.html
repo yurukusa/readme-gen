@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README Generator — Scaffold README.md Visually</title>
+<meta name="description" content="Generate professional README.md files visually. Badges, install, usage, API docs, contributing, license sections. 6 templates.">
+<link rel="canonical" href="https://yurukusa.github.io/readme-gen/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"README Generator","description":"Generate professional README.md files visually with templates and section editor.","url":"https://yurukusa.github.io/readme-gen/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"yurukusa","url":"https://github.com/yurukusa"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0a0a;color:#e6e6e6;min-height:100vh}
+.container{max-width:900px;margin:0 auto;padding:20px 16px}
+h1{text-align:center;font-size:1.6rem;margin-bottom:4px;color:#fff}
+.sub{text-align:center;color:#888;font-size:0.85rem;margin-bottom:16px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;justify-content:center}
+.preset{padding:7px 14px;border-radius:8px;border:1px solid #333;background:#161616;color:#888;font-size:0.8rem;cursor:pointer;font-weight:600}
+.preset:hover{border-color:#3b82f6;color:#4da6ff}
+.preset.active{background:#1a2744;color:#4da6ff;border-color:#2a4a7a}
+.section{background:#161616;border:1px solid #222;border-radius:10px;padding:16px;margin-bottom:14px}
+.section h3{font-size:0.9rem;color:#4da6ff;margin-bottom:10px}
+label{display:block;font-size:0.8rem;color:#aaa;margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;padding:8px 10px;border-radius:6px;border:1px solid #333;background:#161616;color:#fff;font-size:0.85rem;outline:none;font-family:inherit}
+textarea{font-family:'Fira Code',monospace;resize:vertical}
+.row{display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.col{flex:1;min-width:160px}
+.check-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.check-row input[type=checkbox]{width:16px;height:16px;accent-color:#3b82f6}
+.check-row label{margin:0;font-size:0.85rem;color:#ccc;font-weight:normal}
+.output{position:relative;background:#0d1117;border:1px solid #333;border-radius:8px;padding:14px;margin-top:12px;min-height:200px;max-height:500px;overflow-y:auto}
+.output pre{white-space:pre-wrap;font-family:'Fira Code',monospace;font-size:0.8rem;color:#c9d1d9;line-height:1.5}
+.copy-btn{position:absolute;top:8px;right:8px;padding:5px 12px;font-size:0.75rem;border-radius:4px;border:1px solid #444;background:#21262d;color:#aaa;cursor:pointer}
+.copy-btn:hover{color:#fff;border-color:#3b82f6}
+.toast{position:fixed;bottom:20px;right:20px;background:#238636;color:#fff;padding:10px 20px;border-radius:8px;font-size:0.85rem;display:none;z-index:99}
+.footer{text-align:center;margin-top:24px;padding:16px 0;border-top:1px solid #222}
+.footer a{color:#4da6ff;text-decoration:none;font-size:0.8rem}
+.related{margin-top:20px;text-align:center;font-size:0.8rem;color:#666}
+.related a{color:#4da6ff;text-decoration:none;margin:0 8px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>README Generator</h1>
+<p class="sub">Scaffold professional README.md files</p>
+<div class="presets" id="presetBtns"></div>
+
+<div class="section">
+<h3>Project Info</h3>
+<div class="row">
+<div class="col"><label>Project Name</label><input id="pName" value="my-project" oninput="gen()"></div>
+<div class="col"><label>Description</label><input id="pDesc" value="A brief description of your project" oninput="gen()"></div>
+</div>
+<div class="row">
+<div class="col"><label>GitHub Username</label><input id="pUser" placeholder="username" oninput="gen()"></div>
+<div class="col"><label>License</label><select id="pLicense" onchange="gen()"><option>MIT</option><option>Apache-2.0</option><option>GPL-3.0</option><option>BSD-3-Clause</option><option>ISC</option><option>Unlicense</option></select></div>
+</div>
+</div>
+
+<div class="section">
+<h3>Badges</h3>
+<div class="check-row"><input type="checkbox" id="bNpm" onchange="gen()"><label for="bNpm">npm version</label></div>
+<div class="check-row"><input type="checkbox" id="bCI" onchange="gen()"><label for="bCI">CI status</label></div>
+<div class="check-row"><input type="checkbox" id="bLicense" checked onchange="gen()"><label for="bLicense">License badge</label></div>
+<div class="check-row"><input type="checkbox" id="bDownloads" onchange="gen()"><label for="bDownloads">npm downloads</label></div>
+<div class="check-row"><input type="checkbox" id="bStars" onchange="gen()"><label for="bStars">GitHub stars</label></div>
+</div>
+
+<div class="section">
+<h3>Sections</h3>
+<div class="check-row"><input type="checkbox" id="sFeatures" checked onchange="gen()"><label for="sFeatures">Features</label></div>
+<div class="check-row"><input type="checkbox" id="sInstall" checked onchange="gen()"><label for="sInstall">Installation</label></div>
+<div class="check-row"><input type="checkbox" id="sUsage" checked onchange="gen()"><label for="sUsage">Usage</label></div>
+<div class="check-row"><input type="checkbox" id="sAPI" onchange="gen()"><label for="sAPI">API Reference</label></div>
+<div class="check-row"><input type="checkbox" id="sConfig" onchange="gen()"><label for="sConfig">Configuration</label></div>
+<div class="check-row"><input type="checkbox" id="sExamples" onchange="gen()"><label for="sExamples">Examples</label></div>
+<div class="check-row"><input type="checkbox" id="sContrib" checked onchange="gen()"><label for="sContrib">Contributing</label></div>
+<div class="check-row"><input type="checkbox" id="sRoadmap" onchange="gen()"><label for="sRoadmap">Roadmap</label></div>
+<div class="check-row"><input type="checkbox" id="sFAQ" onchange="gen()"><label for="sFAQ">FAQ</label></div>
+<div class="check-row"><input type="checkbox" id="sLicense" checked onchange="gen()"><label for="sLicense">License</label></div>
+<div class="check-row"><input type="checkbox" id="sAck" onchange="gen()"><label for="sAck">Acknowledgments</label></div>
+</div>
+
+<div class="section">
+<h3>Install Command</h3>
+<div class="row">
+<div class="col"><label>Package Manager</label><select id="pPkg" onchange="gen()"><option>npm</option><option>yarn</option><option>pnpm</option><option>bun</option><option>pip</option><option>cargo</option><option>go</option></select></div>
+<div class="col"><label>Install Type</label><select id="pInstallType" onchange="gen()"><option value="dep">Dependency</option><option value="dev">Dev Dependency</option><option value="global">Global</option></select></div>
+</div>
+</div>
+
+<div class="output">
+<button class="copy-btn" onclick="copyOut()">Copy</button>
+<pre id="out"></pre>
+</div>
+
+<div class="footer"><a href="https://yurukusa.github.io/dev-toolkit/">Dev Toolkit</a></div>
+<div class="related">Related: <a href="https://yurukusa.github.io/readme-score/">README Score</a> | <a href="https://yurukusa.github.io/license-gen/">License Chooser</a> | <a href="https://yurukusa.github.io/md-preview/">Markdown Preview</a></div>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const PRESETS={
+  'npm Package':{name:'my-package',desc:'A useful npm package',badges:['npm','ci','license','downloads'],sections:['features','install','usage','api','contrib','license'],pkg:'npm',installType:'dep'},
+  'CLI Tool':{name:'my-cli',desc:'A command-line tool',badges:['npm','license'],sections:['features','install','usage','examples','contrib','license'],pkg:'npm',installType:'global'},
+  'Web App':{name:'my-app',desc:'A web application',badges:['ci','license'],sections:['features','install','usage','config','contrib','license'],pkg:'npm',installType:'dep'},
+  'Python':{name:'my-project',desc:'A Python project',badges:['license'],sections:['features','install','usage','api','contrib','license'],pkg:'pip',installType:'dep'},
+  'Rust Crate':{name:'my-crate',desc:'A Rust crate',badges:['license'],sections:['features','install','usage','api','contrib','license'],pkg:'cargo',installType:'dep'},
+  'Minimal':{name:'my-project',desc:'A brief description',badges:['license'],sections:['install','usage','license'],pkg:'npm',installType:'dep'}
+};
+
+function initPresets(){
+  const c=document.getElementById('presetBtns');
+  Object.keys(PRESETS).forEach(n=>{
+    const b=document.createElement('div');b.className='preset';b.textContent=n;
+    b.onclick=()=>loadPreset(n);c.appendChild(b);
+  });
+}
+
+function loadPreset(name){
+  const p=PRESETS[name];if(!p)return;
+  document.querySelectorAll('.preset').forEach(el=>el.classList.toggle('active',el.textContent===name));
+  document.getElementById('pName').value=p.name;
+  document.getElementById('pDesc').value=p.desc;
+  document.getElementById('bNpm').checked=p.badges.includes('npm');
+  document.getElementById('bCI').checked=p.badges.includes('ci');
+  document.getElementById('bLicense').checked=p.badges.includes('license');
+  document.getElementById('bDownloads').checked=p.badges.includes('downloads');
+  document.getElementById('bStars').checked=p.badges.includes('stars');
+  document.getElementById('sFeatures').checked=p.sections.includes('features');
+  document.getElementById('sInstall').checked=p.sections.includes('install');
+  document.getElementById('sUsage').checked=p.sections.includes('usage');
+  document.getElementById('sAPI').checked=p.sections.includes('api');
+  document.getElementById('sConfig').checked=p.sections.includes('config');
+  document.getElementById('sExamples').checked=p.sections.includes('examples');
+  document.getElementById('sContrib').checked=p.sections.includes('contrib');
+  document.getElementById('sRoadmap').checked=p.sections.includes('roadmap');
+  document.getElementById('sFAQ').checked=p.sections.includes('faq');
+  document.getElementById('sLicense').checked=p.sections.includes('license');
+  document.getElementById('sAck').checked=p.sections.includes('ack');
+  document.getElementById('pPkg').value=p.pkg;
+  document.getElementById('pInstallType').value=p.installType;
+  gen();
+}
+
+function getInstallCmd(){
+  const name=document.getElementById('pName').value;
+  const pkg=document.getElementById('pPkg').value;
+  const type=document.getElementById('pInstallType').value;
+  const cmds={
+    npm:{dep:`npm install ${name}`,dev:`npm install -D ${name}`,global:`npm install -g ${name}`},
+    yarn:{dep:`yarn add ${name}`,dev:`yarn add -D ${name}`,global:`yarn global add ${name}`},
+    pnpm:{dep:`pnpm add ${name}`,dev:`pnpm add -D ${name}`,global:`pnpm add -g ${name}`},
+    bun:{dep:`bun add ${name}`,dev:`bun add -d ${name}`,global:`bun add -g ${name}`},
+    pip:{dep:`pip install ${name}`,dev:`pip install ${name}`,global:`pip install ${name}`},
+    cargo:{dep:`cargo add ${name}`,dev:`cargo add --dev ${name}`,global:`cargo install ${name}`},
+    go:{dep:`go get ${name}`,dev:`go get ${name}`,global:`go install ${name}@latest`}
+  };
+  return cmds[pkg]?.[type]||`npm install ${name}`;
+}
+
+function gen(){
+  const name=document.getElementById('pName').value;
+  const desc=document.getElementById('pDesc').value;
+  const user=document.getElementById('pUser').value||'username';
+  const license=document.getElementById('pLicense').value;
+  let md=`# ${name}\n\n`;
+
+  // Badges
+  const badges=[];
+  if(document.getElementById('bNpm').checked) badges.push(`[![npm version](https://img.shields.io/npm/v/${name})](https://www.npmjs.com/package/${name})`);
+  if(document.getElementById('bCI').checked) badges.push(`[![CI](https://github.com/${user}/${name}/actions/workflows/ci.yml/badge.svg)](https://github.com/${user}/${name}/actions)`);
+  if(document.getElementById('bLicense').checked) badges.push(`[![License: ${license}](https://img.shields.io/badge/License-${license.replace(/-/g,'--')}-blue.svg)](LICENSE)`);
+  if(document.getElementById('bDownloads').checked) badges.push(`[![npm downloads](https://img.shields.io/npm/dm/${name})](https://www.npmjs.com/package/${name})`);
+  if(document.getElementById('bStars').checked) badges.push(`[![GitHub stars](https://img.shields.io/github/stars/${user}/${name})](https://github.com/${user}/${name})`);
+  if(badges.length) md+=badges.join(' ')+'\n\n';
+
+  md+=`${desc}\n\n`;
+
+  if(document.getElementById('sFeatures').checked){
+    md+=`## Features\n\n- Feature 1\n- Feature 2\n- Feature 3\n\n`;
+  }
+  if(document.getElementById('sInstall').checked){
+    md+=`## Installation\n\n\`\`\`bash\n${getInstallCmd()}\n\`\`\`\n\n`;
+  }
+  if(document.getElementById('sUsage').checked){
+    md+=`## Usage\n\n\`\`\`js\nimport { something } from '${name}';\n\n// Your code here\n\`\`\`\n\n`;
+  }
+  if(document.getElementById('sAPI').checked){
+    md+=`## API Reference\n\n### \`functionName(options)\`\n\n| Parameter | Type | Default | Description |\n|-----------|------|---------|-------------|\n| \`param1\` | \`string\` | \`''\` | Description |\n| \`param2\` | \`number\` | \`0\` | Description |\n\n**Returns:** \`Promise<Result>\`\n\n\n`;
+  }
+  if(document.getElementById('sConfig').checked){
+    md+=`## Configuration\n\nCreate a config file in your project root:\n\n\`\`\`json\n{\n  "option1": true,\n  "option2": "value"\n}\n\`\`\`\n\n| Option | Type | Default | Description |\n|--------|------|---------|-------------|\n| \`option1\` | \`boolean\` | \`true\` | Description |\n| \`option2\` | \`string\` | \`"value"\` | Description |\n\n`;
+  }
+  if(document.getElementById('sExamples').checked){
+    md+=`## Examples\n\n### Basic Usage\n\n\`\`\`js\n// Example code\n\`\`\`\n\n### Advanced Usage\n\n\`\`\`js\n// Advanced example\n\`\`\`\n\n`;
+  }
+  if(document.getElementById('sContrib').checked){
+    md+=`## Contributing\n\nContributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md) first.\n\n1. Fork the repository\n2. Create your feature branch (\`git checkout -b feature/amazing-feature\`)\n3. Commit your changes (\`git commit -m 'Add amazing feature'\`)\n4. Push to the branch (\`git push origin feature/amazing-feature\`)\n5. Open a Pull Request\n\n`;
+  }
+  if(document.getElementById('sRoadmap').checked){
+    md+=`## Roadmap\n\n- [ ] Feature A\n- [ ] Feature B\n- [ ] Feature C\n\n`;
+  }
+  if(document.getElementById('sFAQ').checked){
+    md+=`## FAQ\n\n<details>\n<summary>Question 1?</summary>\n\nAnswer 1.\n</details>\n\n<details>\n<summary>Question 2?</summary>\n\nAnswer 2.\n</details>\n\n`;
+  }
+  if(document.getElementById('sLicense').checked){
+    md+=`## License\n\n[${license}](LICENSE)\n`;
+  }
+  if(document.getElementById('sAck').checked){
+    md+=`\n## Acknowledgments\n\n- [Project/Person](https://example.com) - Description\n`;
+  }
+
+  document.getElementById('out').textContent=md;
+}
+
+function copyOut(){
+  navigator.clipboard.writeText(document.getElementById('out').textContent);
+  const t=document.getElementById('toast');t.style.display='block';
+  setTimeout(()=>t.style.display='none',1500);
+}
+
+initPresets();
+loadPreset('npm Package');
+</script>
+</body>
+</html>
